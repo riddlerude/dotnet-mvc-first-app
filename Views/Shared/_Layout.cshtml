@@ -1,0 +1,41 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - dotnet_mvc_first_app</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="~/AdminLTE/plugins/fontawesome-free/css/all.min.css" />
+    <!-- AdminLTE -->
+    <link rel="stylesheet" href="~/AdminLTE/dist/css/adminlte.min.css" />
+
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/dotnet_mvc_first_app.styles.css" asp-append-version="true" />
+</head>
+    <body class="hold-transition sidebar-mini">
+        <div class="wrapper">
+
+            @await Html.PartialAsync("_Navbar")
+            @await Html.PartialAsync("_Sidebar")
+            <div class="content-wrapper">
+                @RenderBody()
+            </div>
+
+            @await Html.PartialAsync("_Footer")
+
+            <footer class="main-footer">
+                <strong>&copy; 2025 - dotnet_mvc_first_app</strong>
+            </footer>
+        </div>
+
+        <!-- JS AdminLTE -->
+        <script src="~/AdminLTE/plugins/jquery/jquery.min.js"></script>
+        <script src="~/AdminLTE/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+        <script src="~/AdminLTE/dist/js/adminlte.min.js"></script>
+
+        @RenderSection("Scripts", required: false)
+    </body>
+</html>

@@ -1,0 +1,70 @@
+﻿@{
+    Layout = null; // Login biasanya tanpa layout utama
+    ViewData["Title"] = "Login - Doggo Petshop";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"]</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="~/AdminLTE/plugins/fontawesome-free/css/all.min.css" />
+    <!-- AdminLTE -->
+    <link rel="stylesheet" href="~/AdminLTE/dist/css/adminlte.min.css" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body class="hold-transition login-page" style="background-color:#fff0f6;">
+    <div class="login-box">
+        <div class="login-logo">
+            <b>Doggo Petshop</b> 🐶💖
+        </div>
+
+        <!-- Login Card -->
+        <div class="card card-outline" style="border: 2px solid #ff69b4; border-radius:12px;">
+            <div class="card-body">
+                <p class="login-box-msg">Silakan login untuk masuk ke Dashboard</p>
+
+                <form method="post" asp-action="Login">
+                    <div class="input-group mb-3">
+                        <input type="text" name="username" class="form-control" placeholder="Username" required />
+                        <div class="input-group-append">
+                            <div class="input-group-text">
+                                <span class="fas fa-user text-pink"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-group mb-3">
+                        <input type="password" name="password" class="form-control" placeholder="Password" required />
+                        <div class="input-group-append">
+                            <div class="input-group-text">
+                                <span class="fas fa-lock text-pink"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-pink btn-block">Login</button>
+                        </div>
+                    </div>
+                </form>
+
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger mt-3">@ViewBag.Error</div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- JS AdminLTE -->
+    <script src="~/AdminLTE/plugins/jquery/jquery.min.js"></script>
+    <script src="~/AdminLTE/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/AdminLTE/dist/js/adminlte.min.js"></script>
+</body>
+</html>
